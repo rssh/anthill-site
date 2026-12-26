@@ -8,7 +8,7 @@ Anthill is a specification language. You describe a domain model with algebraic 
 
 **Partial specifications.** You do not have to formalise everything. State exactly the properties that matter to you and leave the rest as prose, or open. Then ask an agent to prove those properties; the proofs are checked by a solver or by Anthill itself. Whatever is assumed instead of proved is written in the source as an assumption, with its reason.
 
-**Explicit effects.** The signature of an operation lists what its code may do besides returning a result: change state, fail with an error, reach an outside service, and so on. Anthill checks the code against this list and refuses any effect that is not declared. The [Guardians example](examples/guardians/) uses this to keep an agent from sending mail outside.
+**Explicit effects.** The signature of an operation lists what its code may do besides returning a result: change state, fail with an error, reach an outside service, and so on. Anthill checks the code against this list and refuses any effect that is not declared.
 
 **Mapping to industrial languages.** A specification can be mapped to code in Rust, Scala and C++. This is work in progress.
 
