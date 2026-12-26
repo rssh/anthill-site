@@ -8,7 +8,9 @@ description: Papers and presentations about the Anthill language.
 ### ICTERI 2026
 
 [Anthill: Proof Constructs, Runnable Specifications, and Agent-Checked Implementations](https://drive.google.com/file/d/1asZmSAoyZKkuhJ-47as0T87Utgae9YVu/view)\
-Ruslan Shevchenko, Anatoliy Doroshenko, Olena Yatsenko
+Ruslan Shevchenko, Anatoliy Doroshenko, Olena Yatsenko\
+21st International Conference on ICT in Education, Research, and Industrial Applications ([ICTERI 2026](https://icteri.org/icteri-2026/)), Chernivtsi, Ukraine, September 15–18, 2026\
+pp. 199–214 in the [proceedings preview](https://icteri.org/icteri-2026/proceedings-preview/)
 
 Describes the language: gradual formalisation, effects, proofs, and specifications that run. It works through the [Guardians example](../examples/guardians/).
 

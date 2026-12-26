@@ -1,10 +1,10 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{ .Content }}
 <dl class="list">
 {{- range .Pages.ByWeight }}
   <dt><a href="{{ .RelPermalink }}">{{ .Title }}</a></dt>
   <dd>{{ .Description }}</dd>
 {{- end }}
 </dl>
+{{ .Content }}
 {{ end }}

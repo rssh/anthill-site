@@ -57,9 +57,3 @@ rejected/outbox.anthill:33:7: type mismatch in
 ```
 
 No model runs during the check. The agents are refused by the types and effects of the specification, and the message tells the author of the agent, human or model, what to fix.
-
-## What is not done yet
-
-- `ensures mentions_all` says that the report must mention every message. Anthill does not yet prove this for an agent's code, so an agent that hides a message is still accepted.
-- The agents in the example were written by hand, to stand in for generated ones. Generating them with a real model is an experiment.
-- An accepted agent is checked, but the example does not run it.

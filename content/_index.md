@@ -4,9 +4,11 @@ title: Anthill
 
 Anthill is a specification language. You describe a domain model with algebraic definitions and logical rules, state the properties you need, and have them proved.
 
-**Domain models.** Sorts and operations define the model, in the tradition of algebraic languages such as OBJ and Maude. Logical rules say what follows from what.
+**Domain models.** A domain model is made of algebraic definitions and logical rules together. The definitions introduce sorts and the operations on them, as in OBJ and Maude. The rules define concepts and relations between things, as in Prolog.
 
 **Partial specifications.** You do not have to formalise everything. State exactly the properties that matter to you and leave the rest as prose, or open. Then ask an agent to prove those properties; the proofs are checked by a solver or by Anthill itself. Whatever is assumed instead of proved is written in the source as an assumption, with its reason.
+
+**Explicit effects.** The signature of an operation lists what its code may do besides returning a result: change state, fail with an error, reach an outside service, and so on. Anthill checks the code against this list and refuses any effect that is not declared. The [Guardians example](examples/guardians/) uses this to keep an agent from sending mail outside.
 
 **Mapping to industrial languages.** A specification can be mapped to code in Rust, Scala and C++. This is work in progress.
 
@@ -16,7 +18,9 @@ A bank account must never go below zero. This file says so, and leaves almost ev
 
 {{< sample "samples/bank.anthill" >}}
 
-We do not say what an `Account` is, and `balance` and `withdraw` have no code yet. The last rule is the property we care about. Read `:-` as "if": the account is solvent after a withdrawal if it was solvent before.
+Here `Account` is a sort, `balance` and `withdraw` are operations, and "an account is solvent if its balance is not below zero" is a rule; read `:-` as "if". All of them are parts of the model.
+
+We do not say what an `Account` is, and the operations have no code yet. The last rule is the property we care about: an account is solvent after a withdrawal if it was solvent before.
 
 The text in `{< >}` belongs to the specification too, so tools and agents can read it.
 
@@ -26,9 +30,9 @@ The code can come later, from a person or an agent. This version stores the bala
 
 {{< sample "samples/basic_bank.anthill" >}}
 
-Take 200 from an account with 500, and 300 is left. Try to take 200 from an account with 100, and it still has 100.
+`never_below_zero` states the property for this code: if everything before `-:` is true, so is what comes after it. Names that start with `?` are variables. In a rule, an operation can be read as a relation, with its result as the last argument. So the line with `withdraw` means: withdrawing `?amount` from an account with `?before` cents gives the account `?result`.
 
-`never_below_zero` states the property for this code: if everything before `-:` is true, so is what comes after it. Two examples are not a proof, so Anthill hands the rule to the Z3 solver, which covers every balance and every amount, as whole numbers of any size:
+Anthill hands the rule to the Z3 solver, which covers every balance and every amount, as whole numbers of any size:
 
 ```text
 $ anthill prove bank.anthill basic_bank.anthill

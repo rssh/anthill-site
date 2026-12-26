@@ -17,8 +17,8 @@ namespace example.bank
     {< If the account had zero or more before, it has zero or more after. >}
     rule never_below_zero:
       ?before >= 0,
-      withdraw(BasicAccount(cents: ?before), ?amount, ?account),
-      ?after = ?account.cents
+      withdraw(BasicAccount(cents: ?before), ?amount, ?result),
+      ?after = ?result.cents
       -: ?after >= 0
 
     proof never_below_zero
