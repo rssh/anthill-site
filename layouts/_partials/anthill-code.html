@@ -1,0 +1,6 @@
+{{- /* Marks comments, description blocks and keywords. Comments are matched first, so keywords inside them stay plain. */ -}}
+{{- $s := . | htmlEscape -}}
+{{- $kw := "namespace|import|internal|sort|entity|enum|rule|fact|constraint|operation|requires|ensures|effects|provides|proof|by|using|end|match|case|let|if|then|else|lambda" -}}
+{{- $s = replaceRE (printf `(--[^\n]*|(?s:\{&lt;.*?&gt;\}))|\b(%s)\b` $kw) `<span class="c">$1</span><span class="k">$2</span>` $s -}}
+{{- $s = replaceRE `<span class="[ck]"></span>` "" $s -}}
+<pre tabindex="0"><code>{{ $s | safeHTML }}</code></pre>

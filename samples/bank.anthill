@@ -1,0 +1,22 @@
+namespace example.bank
+  import anthill.prelude.{Int64}
+  import anthill.prelude.Ord.{gte}
+
+  sort Bank
+    {< A bank account. How it is stored is left open. >}
+    sort Account = ?
+
+    {< The money in the account, in cents. >}
+    operation balance(account: Account) -> Int64
+
+    {< Take money out. If there is not enough, nothing is taken. >}
+    operation withdraw(account: Account, amount: Int64) -> Account
+
+    {< An account is solvent if it is not below zero. >}
+    rule solvent(account: Account) :- gte(balance(account), 0)
+
+    {< A withdrawal never takes a solvent account below zero. >}
+    rule stays_solvent:
+      solvent(withdraw(?account, ?amount)) :- solvent(?account)
+  end
+end

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- with .Params.source }}
+<p class="source">Full source: <a href="{{ site.Params.repo }}/tree/{{ site.Params.revision }}/{{ . }}">{{ . }}</a>. Code and output on this page are from revision <code>{{ substr site.Params.revision 0 9 }}</code>.</p>
+{{- end }}
+{{ end }}

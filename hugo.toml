@@ -1,0 +1,31 @@
+baseURL = "https://rssh.github.io/anthill-site/"
+title = "Anthill"
+locale = "en"
+disableKinds = ["taxonomy", "term", "rss"]
+enableGitInfo = false
+
+[params]
+description = "Anthill is a specification language: a domain model in algebraic definitions and logical rules, with properties that are proved."
+repo = "https://github.com/rssh/anthill"
+# The revision of the anthill repository that the quoted code and output come from.
+revision = "cc57dc977ee46d880090758d91a832c4ff523408"
+
+[markup.goldmark.renderer]
+unsafe = true # for <span lang="uk"> in our own pages
+
+[[menus.main]]
+name = "Examples"
+pageRef = "/examples"
+weight = 1
+[[menus.main]]
+name = "Publications"
+pageRef = "/publications"
+weight = 2
+[[menus.main]]
+name = "Collaborate"
+pageRef = "/collaborate"
+weight = 3
+[[menus.main]]
+name = "GitHub"
+url = "https://github.com/rssh/anthill"
+weight = 4
