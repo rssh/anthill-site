@@ -1,6 +1,5 @@
 namespace example.bank
   import anthill.prelude.{Int64}
-  import anthill.prelude.Ord.{gte}
 
   entity BasicAccount(cents: Int64)
 
@@ -12,15 +11,15 @@ namespace example.bank
 
     operation withdraw(account: BasicAccount, amount: Int64) -> BasicAccount =
       let rest = account.cents - amount
-      let cents = if gte(rest, 0) then rest else account.cents
+      let cents = if rest >= 0 then rest else account.cents
       BasicAccount(cents: cents)
 
     {< If the account had zero or more before, it has zero or more after. >}
     rule never_below_zero:
-      gte(?before, 0),
+      ?before >= 0,
       withdraw(BasicAccount(cents: ?before), ?amount, ?account),
       ?after = ?account.cents
-      -: gte(?after, 0)
+      -: ?after >= 0
 
     proof never_below_zero
       by z3(logic: "LIA")
