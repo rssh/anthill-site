@@ -1,4 +1,4 @@
-baseURL = "https://rssh.github.io/anthill-site/"
+baseURL = "https://anthill-lang.org/"
 title = "Anthill"
 locale = "en"
 disableKinds = ["taxonomy", "term", "rss"]
