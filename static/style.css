@@ -75,10 +75,8 @@ pre code { font-size: inherit; }
 
 .list dt { margin-top: 1.25rem; }
 .list dd { margin: 0; }
-.source, footer { color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
+.source { color: var(--muted); font: 0.9375rem/1.5 var(--sans); }
 .source { margin-top: 2.5rem; }
-footer { margin-top: 3.5rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
-footer p { margin: 0; }
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: 0.5rem; background: var(--bg); padding: 0.25rem 0.5rem; }
 

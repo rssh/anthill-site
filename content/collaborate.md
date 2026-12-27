@@ -11,4 +11,6 @@ We are looking for:
 
 - **Research collaborators** interested in specification languages, automated proof, or checking the work of AI agents.
 
+Anthill is developed [in the open](https://github.com/rssh/anthill) under the Apache 2.0 license.
+
 To start a conversation, [open an issue on GitHub](https://github.com/rssh/anthill/issues/new) or send an email to Ruslan Shevchenko at [ruslan@shevchenko.kiev.ua](mailto:ruslan@shevchenko.kiev.ua).
